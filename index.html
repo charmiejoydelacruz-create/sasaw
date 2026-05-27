@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Wordscapes Nature — 6 Answer Boxes Word Puzzle</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 30% 40%, #0A1F18, #020C08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            padding: 0;
+            margin: 0;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .game-card {
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            min-height: 85vh;
+            background-image: linear-gradient(rgba(0,0,0,0.62), rgba(0,0,0,0.62)), url('mountains.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-blend-mode: overlay;
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .game-inner {
+            padding: 24px 22px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .game-inner { padding: 14px 12px 18px; gap: 14px; }
+            .action-btn { font-size: 12px !important; padding: 8px 10px !important; min-width: 60px !important; }
+            .actions-row { gap: 6px !important; }
+            .letter-btn { width: 52px !important; height: 52px !important; font-size: 22px !important; }
+            .word-wheel { width: 260px !important; height: 260px !important; }
+            .word-tile { font-size: 0.7rem !important; padding: 8px 3px !important; }
+            .word-grid { gap: 8px !important; }
+        }
+
+        @media (max-width: 400px) {
+            .action-btn { font-size: 11px !important; padding: 6px 8px !important; min-width: 55px !important; }
+            .letter-btn { width: 48px !important; height: 48px !important; font-size: 20px !important; }
+            .word-tile { font-size: 0.65rem !important; }
+        }
+
+        /* Login styles */
+        .login-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 24px 22px 28px;
+            background: rgba(18, 30, 24, 0.72);
+            border: 1px solid rgba(142, 255, 145, 0.18);
+            border-radius: 36px;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(18px);
+        }
+        .login-header { text-align: center; }
+        .logo-title {
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.05;
+            background: linear-gradient(135deg, #D4FFB0, #82D064);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.65px;
+            text-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+        }
+        .logo-sub {
+            color: rgba(232, 255, 184, 0.98);
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.32);
+        }
+        .login-meta {
+            color: rgba(220, 245, 196, 0.78);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+        .input-group { position: relative; }
+        .input-icon { display: none; }
+        .premium-input {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(151, 229, 142, 0.2);
+            border-radius: 64px;
+            padding: 16px 18px;
+            font-size: 15px;
+            color: #F8FFE9;
+            font-family: inherit;
+            outline: none;
+            width: 100%;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 14px 30px rgba(0, 0, 0, 0.22);
+        }
+        .premium-input::placeholder { color: rgba(235, 248, 211, 0.65); font-size: 15px; }
+        .premium-input:focus { border-color: rgba(126, 217, 87, 0.95); box-shadow: 0 0 0 3px rgba(126, 217, 87, 0.16); }
+        .password-wrap .premium-input { padding-right: 52px; }
+        .login-btn,
+        .secondary-btn {
+            border-radius: 70px;
+            padding: 16px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 52px;
+        }
+        .login-btn {
+            background: linear-gradient(145deg, #40C473, #1F5D34);
+            border: 1px solid rgba(160, 255, 156, 0.32);
+            color: #F6FFEA;
+            box-shadow: 0 18px 36px rgba(18, 70, 38, 0.32);
+        }
+        .login-btn:hover { transform: translateY(-1px); box-shadow: 0 22px 42px rgba(24, 95, 42, 0.35); }
+        .login-btn:active { transform: translateY(1px) scale(0.98); }
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #D9F6C8;
+        }
+        .secondary-btn:hover { background: rgba(255, 255, 255, 0.12); }
+        .secondary-btn:active { transform: translateY(1px) scale(0.98); }
+        .button-row { display: grid; gap: 12px; margin-top: 4px; }
+        .forgot-link { text-align: right; color: #C9EBAD; font-size: 13px; cursor: pointer; opacity: 0.88; transition: opacity 0.15s ease; }
+        .forgot-link:hover { opacity: 1; }
+        .register-link { text-align: center; color: #B8E0AC; font-size: 13px; cursor: pointer; text-decoration: underline; margin-top: 6px; }
+        .register-link:hover { opacity: 0.88; }
+        .error-msg { color: #FFB5A0; font-size: 13px; text-align: center; min-height: 20px; }
+        .loading-spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.35); border-top-color: rgba(255,255,255,0.95); border-radius: 50%; animation: spin 0.85s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Game UI styles */
+        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .glass-pill { background: rgba(30, 45, 38, 0.65); backdrop-filter: blur(8px); border: 1px solid rgba(90, 200, 130, 0.5); border-radius: 100px; padding: 8px 16px; font-weight: 600; font-size: 0.75rem; color: #E8F3E5; cursor: pointer; white-space: nowrap; transition: transform 0.05s; text-align: center; }
+        .glass-pill:active { transform: scale(0.96); }
+        .exit-btn-direct { background: linear-gradient(145deg, #C0392B, #922B21); border: 1px solid rgba(255, 120, 100, 0.8); font-weight: 800; }
+        .stats-group { display: flex; gap: 10px; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(12px); border-radius: 80px; padding: 5px 14px; border: 1px solid rgba(100, 210, 140, 0.5); }
+        .stat { display: flex; align-items: center; gap: 5px; font-weight: 700; color: #F2FFE6; font-size: 0.75rem; }
+        .stat .value { color: #D4FFB0; font-size: 1rem; font-weight: 800; }
+        .level-ring { background: radial-gradient(circle, #2C7850, #16462E); width: 70px; height: 70px; margin: 0 auto; border-radius: 70px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 20px rgba(0,0,0,0.5); cursor: pointer; transition: transform 0.05s; }
+        .level-ring:active { transform: scale(0.95); }
+        .level-number { font-size: 30px; font-weight: 800; background: linear-gradient(135deg, #FFECB3, #FFCF4A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .theme-badge { font-size: 10px; font-weight: 600; background: rgba(40, 70, 55, 0.7); backdrop-filter: blur(4px); padding: 4px 14px; border-radius: 40px; display: inline-block; margin-top: 6px; color: #C7F0C0; text-align: center; }
+        
+        .word-prompt {
+            background: rgba(20, 35, 28, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 80px;
+            padding: 14px 16px;
+            text-align: center;
+            border: 1px solid rgba(110, 210, 140, 0.6);
+        }
+        .word-prompt .prompt-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #F0FFE0;
+            font-family: monospace;
+            text-transform: uppercase;
+        }
+        
+        .progress-chip { background: rgba(0, 0, 0, 0.5); border-radius: 60px; padding: 8px 14px; text-align: center; font-weight: 700; font-size: 0.8rem; color: #D4F5CE; }
+        
+        /* Wheel and Connection Canvas */
+        .wheel-wrapper { display: flex; justify-content: center; padding: 6px 0; position: relative; }
+        .word-wheel { position: relative; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle at 30% 35%, #1E3E2E, #0A2418); box-shadow: 0 20px 30px rgba(0,0,0,0.6); margin: 0 auto; }
+        .letter-btn { position: absolute; width: 60px; height: 60px; background: radial-gradient(circle at 35% 35%, #FDFFE7, #DFF5E0); border-radius: 60px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; font-family: 'Fredoka', 'Inter', sans-serif; color: #16462E; box-shadow: 0 12px 18px rgba(0,0,0,0.4); cursor: pointer; border: 1px solid rgba(180, 255, 140, 0.8); transition: all 0.05s linear; z-index: 5; }
+        .letter-btn.selected { background: radial-gradient(circle at 40% 40%, #4CAF50, #2E7D32); color: white; transform: scale(1.02); box-shadow: 0 0 18px rgba(76, 175, 80, 0.9); border-color: #A5D6A7; }
+        
+        .path-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        /* Word Grid - 6 boxes in 3x2 layout for perfect symmetry */
+        .words-panel { background: rgba(0, 0, 0, 0.3); border-radius: 36px; padding: 14px 10px; }
+        .word-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 12px; 
+            justify-items: center;
+            align-items: center;
+        }
+        .word-tile { 
+            background: rgba(25, 45, 35, 0.8); 
+            border-radius: 26px; 
+            padding: 12px 6px; 
+            text-align: center; 
+            font-weight: 700; 
+            font-size: 0.85rem; 
+            color: #C8E6C0; 
+            border: 1px solid rgba(90, 170, 110, 0.5); 
+            transition: all 0.2s; 
+            width: 100%;
+            min-width: 0;
+            letter-spacing: 1px;
+        }
+        .word-tile.revealed { 
+            background: linear-gradient(145deg, #2E7A50, #1A5238); 
+            color: #F2FFE6; 
+            border-left: 4px solid #B2FF9E; 
+            transform: translateY(-2px); 
+        }
+        
+        .actions-row {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 8px 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .actions-row::-webkit-scrollbar { display: none; }
+        
+        .action-btn {
+            flex: 1 1 auto;
+            min-width: 70px;
+            background: rgba(30, 45, 38, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(100, 180, 110, 0.5);
+            border-radius: 40px;
+            padding: 10px 14px;
+            font-weight: 700;
+            font-size: 14px;
+            color: #E8F3E5;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.05s, background 0.1s;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .action-btn:active { transform: scale(0.96); background: rgba(50, 70, 60, 0.9); }
+        
+        .shuffle-btn { border-color: #E67E22; color: #FFD89B; }
+        .clear-btn { border-color: #E74C3C; color: #FFB3A6; }
+        .hint-btn { border-color: #2ECC71; color: #B8FFD0; }
+        .shop-btn { border-color: #9B59B6; color: #E0B0FF; }
+        .help-btn { border-color: #3498DB; color: #B8E4FF; }
+        
+        .toast-message { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1E2F28e6; backdrop-filter: blur(16px); padding: 8px 20px; border-radius: 60px; color: #EEFDE0; font-weight: 600; font-size: 13px; z-index: 1000; border: 1px solid #9BDF9B; animation: fadeInUp 0.2s ease; white-space: nowrap; max-width: 85%; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateX(-50%) translateY(20px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 20, 8, 0.9);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .modal-card {
+            background: #14281E;
+            border-radius: 48px;
+            width: 85%;
+            max-width: 340px;
+            padding: 28px 24px;
+            text-align: center;
+            color: #E5F5DC;
+            border: 1px solid #74C28C;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .modal-card h3 { font-size: 28px; margin-bottom: 16px; color: #D4FFB0; }
+        .modal-card p { font-size: 14px; line-height: 1.5; margin-bottom: 12px; color: #C8E6C0; }
+        .modal-card .instruction-list { text-align: left; margin: 16px 0; padding-left: 20px; }
+        .modal-card .instruction-list li { margin: 8px 0; font-size: 13px; color: #D4F5CE; }
+        .modal-card button { background: #2C7350; margin-top: 20px; border: none; padding: 14px 24px; border-radius: 60px; font-weight: bold; width: 100%; color: white; cursor: pointer; font-size: 16px; transition: transform 0.05s; }
+        .modal-card button:active { transform: scale(0.96); }
+        
+        .welcome-name { color: #FFD700; font-size: 22px; margin: 10px 0; }
+        .level-section { text-align: center; }
+        .game-card::-webkit-scrollbar { width: 0; background: transparent; }
+        /* Popup overlay/card styles (used by shop/help/settings) */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 20, 8, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 2500;
+            animation: fadeIn 0.18s ease;
+        }
+
+        .popup-card {
+            background: #14281E;
+            border-radius: 24px;
+            min-width: 280px;
+            max-width: 420px;
+            padding: 18px 16px;
+            color: #E5F5DC;
+            border: 1px solid rgba(116, 194, 140, 0.18);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+            text-align: center;
+        }
+
+        .popup-card h3 { font-size: 20px; margin-bottom: 8px; color: #D4FFB0; }
+        .popup-card p { font-size: 14px; margin-bottom: 10px; color: #C8E6C0; }
+        .popup-card button { display: block; width: 100%; margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #2C7350; border: none; color: #FFFFFF; font-weight: 800; cursor: pointer; }
+        .popup-card button:hover { opacity: 0.96; }
+        .popup-card button#closeSettings { background: rgba(60,60,60,0.85); }
+        /* Password visibility */
+        .password-wrap { position: relative; }
+        .password-wrap .eye-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #D4F5CE;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 6px;
+        }
+        .password-wrap .eye-btn:active { transform: translateY(-50%) scale(0.96); }
+    </style>
+</head>
+<body>
+<div class="game-card" id="appContainer"></div>
+
+<script>
+    // ======================== SOUND SYSTEM ========================
+    class SoundManager {
+        constructor() {
+            this.audioCtx = null;
+            this.enabled = true;
+            this.bgGain = null;
+            this.bgOscs = [];
+            this.bgPlaying = false;
+            this.initAudio();
+        }
+        
+        initAudio() {
+            try {
+                this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const resumeAudio = () => {
+                    if (this.audioCtx && this.audioCtx.state === 'suspended') {
+                        this.audioCtx.resume();
+                    }
+                };
+                document.body.addEventListener('click', resumeAudio, { once: true });
+                document.body.addEventListener('touchstart', resumeAudio, { once: true });
+            } catch(e) { this.enabled = false; }
+        }
+        
+        playCorrectSound() {
+            if (!this.enabled || !this.audioCtx) return;
+            try {
+                const now = this.audioCtx.currentTime;
+                const osc = this.audioCtx.createOscillator();
+                const gain = this.audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(this.audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+                osc.start();
+                osc.stop(now + 0.5);
+                const osc2 = this.audioCtx.createOscillator();
+                const gain2 = this.audioCtx.createGain();
+                osc2.connect(gain2);
+                gain2.connect(this.audioCtx.destination);
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(659.25, now + 0.12);
+                gain2.gain.setValueAtTime(0.1, now + 0.12);
+                gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+                osc2.start(now + 0.12);
+                osc2.stop(now + 0.65);
+            } catch(e) {}
+        }
+        
+        playWrongSound() {
+            if (!this.enabled || !this.audioCtx) return;
+            try {
+                const now = this.audioCtx.currentTime;
+                const osc = this.audioCtx.createOscillator();
+                const gain = this.audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(this.audioCtx.destination);
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, now);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+                osc.start();
+                osc.stop(now + 0.45);
+            } catch(e) {}
+        }
+        
+        playButtonClickSound() {
+            if (!this.enabled || !this.audioCtx) return;
+            try {
+                const now = this.audioCtx.currentTime;
+                const osc = this.audioCtx.createOscillator();
+                const gain = this.audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(this.audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, now);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+                osc.start();
+                osc.stop(now + 0.18);
+            } catch(e) {}
+        }
+        
+        playShuffleSound() {
+            if (!this.enabled || !this.audioCtx) return;
+            try {
+                const now = this.audioCtx.currentTime;
+                for (let i = 0; i < 3; i++) {
+                    const osc = this.audioCtx.createOscillator();
+                    const gain = this.audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400 + i * 80, now + i * 0.08);
+                    gain.gain.setValueAtTime(0.07, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.2);
+                    osc.start(now + i * 0.08);
+                    osc.stop(now + i * 0.08 + 0.18);
+                }
+            } catch(e) {}
+        }
+        
+        playClearSound() {
+            if (!this.enabled || !this.audioCtx) return;
+            try {
+                const now = this.audioCtx.currentTime;
+                const osc = this.audioCtx.createOscillator();
+                const gain = this.audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(this.audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(330, now);
+                gain.gain.setValueAtTime(0.07, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+                osc.start();
+                osc.stop(now + 0.23);
+            } catch(e) {}
+        }
+        
+        playHintSound() {
+            if (!this.enabled || !this.audioCtx) return;
+            try {
+                const now = this.audioCtx.currentTime;
+                const osc = this.audioCtx.createOscillator();
+                const gain = this.audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(this.audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, now);
+                gain.gain.setValueAtTime(0.09, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+                osc.start();
+                osc.stop(now + 0.45);
+            } catch(e) {}
+        }
+        
+        playPurchaseSound() {
+            if (!this.enabled || !this.audioCtx) return;
+            try {
+                const notes = [392, 523.25, 659.25];
+                notes.forEach((freq, i) => {
+                    const osc = this.audioCtx.createOscillator();
+                    const gain = this.audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.audioCtx.destination);
+                    osc.type = 'sine';
+                    const start = this.audioCtx.currentTime + i * 0.1;
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.1, start);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+                    osc.start(start);
+                    osc.stop(start + 0.33);
+                });
+            } catch(e) {}
+        }
+
+        startBackgroundMusic() {
+            if (!this.enabled || !this.audioCtx) return;
+            if (this.bgPlaying) return;
+            if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+            try {
+                const now = this.audioCtx.currentTime;
+                this.bgGain = this.audioCtx.createGain();
+                this.bgGain.gain.setValueAtTime(0.0, now);
+                this.bgGain.connect(this.audioCtx.destination);
+
+                // Two low oscillators to create a soft ambient pad
+                const freqs = [110, 146.83];
+                freqs.forEach((f, i) => {
+                    const osc = this.audioCtx.createOscillator();
+                    const gain = this.audioCtx.createGain();
+                    osc.type = i === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(f, now);
+                    gain.gain.setValueAtTime(i === 0 ? 0.03 : 0.02, now);
+                    // subtle detune for movement
+                    osc.detune.setValueAtTime(i === 0 ? -10 : 8, now);
+                    osc.connect(gain);
+                    gain.connect(this.bgGain);
+                    osc.start(now);
+                    this.bgOscs.push({osc, gain});
+                });
+
+                // fade in
+                this.bgGain.gain.linearRampToValueAtTime(0.06, now + 1.2);
+                this.bgPlaying = true;
+            } catch (e) { console.warn('bg music start failed', e); }
+        }
+
+        stopBackgroundMusic() {
+            if (!this.bgPlaying) return;
+            try {
+                const now = this.audioCtx.currentTime;
+                if (this.bgGain) this.bgGain.gain.linearRampToValueAtTime(0.0, now + 0.6);
+                this.bgOscs.forEach(({osc, gain}) => {
+                    try { osc.stop(now + 0.65); } catch(e) {}
+                    try { gain.disconnect(); } catch(e) {}
+                });
+                this.bgOscs = [];
+                setTimeout(() => { try { if (this.bgGain) this.bgGain.disconnect(); this.bgGain = null; } catch(e){} }, 800);
+                this.bgPlaying = false;
+            } catch(e){ }
+        }
+
+        toggleBackgroundMusic() {
+            if (this.bgPlaying) this.stopBackgroundMusic(); else this.startBackgroundMusic();
+        }
+    }
+    
+    const sound = new SoundManager();
+    
+    // ======================== USER DATABASE ========================
+    let usersDB = JSON.parse(localStorage.getItem('wordscapes_users')) || {};
+    let currentUser = null;
+    let isNewPlayer = false;
+
+    // LEVELS with 6 words per level for 6 answer boxes
+    const LEVELS = [
+        { letters: ['T','R','E','E','S'], words: ['TREE', 'TREES', 'RESET', 'REST', 'SEER', 'TEES'], theme: 'FOREST' },
+        { letters: ['F','L','O','W','E','R'], words: ['FLOWER', 'FLOW', 'FLEW', 'WOLF', 'LOWER', 'FOWL'], theme: 'GARDEN' },
+        { letters: ['W','A','T','E','R'], words: ['WATER', 'WET', 'ATE', 'EAT', 'TEAR', 'RATE'], theme: 'RIVER' },
+        { letters: ['M','O','U','N','T','A','I','N'], words: ['MOUNTAIN', 'MOUNT', 'NATION', 'MAIN', 'MINT', 'UNIT'], theme: 'PEAK' },
+    ];
+
+    let game = {
+        levelIdx: 0,
+        foundWords: new Set(),
+        score: 0,
+        hintsLeft: 3,
+        shufflesLeft: 3,
+        selectedIndices: [],
+        isDragging: false,
+        currentLevel: null
+    };
+    let playerGems = 180;
+    let currentLetterButtons = [];
+    let wordTileMap = new Map();
+    let toastTimeout = null;
+    let pendingGameStart = false;
+    
+    let pathCanvas = null;
+    let ctx = null;
+    let wheelDom = null;
+    let lastTouchPoint = null;
+
+    function showToast(msg, isError = false) {
+        let existing = document.querySelector('.toast-message');
+        if(existing) existing.remove();
+        let div = document.createElement('div');
+        div.className = 'toast-message';
+        div.innerText = msg;
+        div.style.background = isError ? '#7a2e2ee6' : '#1A3828e6';
+        document.body.appendChild(div);
+        if(toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => div.remove(), 1800);
+    }
+
+    function saveUserData() {
+        if (currentUser && currentUser !== 'Guest') {
+            const prev = usersDB[currentUser] || {};
+            usersDB[currentUser] = Object.assign({}, prev, {
+                username: currentUser,
+                gems: playerGems,
+                score: game.score,
+                level: game.levelIdx,
+                foundWords: Array.from(game.foundWords),
+                hintsLeft: typeof game.hintsLeft === 'number' ? game.hintsLeft : (prev.hintsLeft || 3),
+                shufflesLeft: typeof game.shufflesLeft === 'number' ? game.shufflesLeft : (prev.shufflesLeft || 3),
+                hasPlayed: true
+            });
+            localStorage.setItem('wordscapes_users', JSON.stringify(usersDB));
+        }
+    }
+
+    function loadUserProgress() {
+        if(currentUser && currentUser !== 'Guest' && usersDB[currentUser]) {
+            const data = usersDB[currentUser];
+            playerGems = data.gems || 180;
+            game.score = data.score || 0;
+            game.levelIdx = data.level || 0;
+            if(data.foundWords) game.foundWords = new Set(data.foundWords);
+            else game.foundWords.clear();
+            game.hintsLeft = typeof data.hintsLeft === 'number' ? data.hintsLeft : 3;
+            game.shufflesLeft = typeof data.shufflesLeft === 'number' ? data.shufflesLeft : 3;
+        }
+    }
+
+    // ======================== DRAW GLOWING CONNECTION LINE ========================
+    function drawConnectionLine() {
+        if(!ctx || !pathCanvas || !wheelDom) return;
+        ctx.clearRect(0, 0, pathCanvas.width, pathCanvas.height);
+        if(game.selectedIndices.length === 0 && !game.isDragging) return;
+        
+        let points = [];
+        for(let idx of game.selectedIndices) {
+            const btn = currentLetterButtons[idx];
+            if(btn) {
+                const left = parseFloat(btn.style.left) + btn.offsetWidth/2;
+                const top = parseFloat(btn.style.top) + btn.offsetHeight/2;
+                points.push({x: left, y: top});
+            }
+        }
+        
+        if(game.isDragging && lastTouchPoint && points.length > 0) {
+            const local = getRelativeTouch(lastTouchPoint);
+            if(local) points.push({x: local.x, y: local.y});
+        }
+        
+        if(points.length < 2) return;
+        
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        for(let i=1; i<points.length; i++) ctx.lineTo(points[i].x, points[i].y);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "rgba(76, 175, 80, 0.9)";
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = "#4CAF50";
+        ctx.stroke();
+        
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "#81C784";
+        ctx.stroke();
+        
+        ctx.shadowBlur = 6;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#A5D6A7";
+        ctx.stroke();
+        
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.stroke();
+    }
+    
+    function getRelativeTouch(touch) {
+        if(!wheelDom) return null;
+        const rect = wheelDom.getBoundingClientRect();
+        return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+    }
+    
+    function updateCanvasSize() {
+        if(wheelDom && pathCanvas) {
+            pathCanvas.width = wheelDom.offsetWidth;
+            pathCanvas.height = wheelDom.offsetHeight;
+            pathCanvas.style.width = `${wheelDom.offsetWidth}px`;
+            pathCanvas.style.height = `${wheelDom.offsetHeight}px`;
+            drawConnectionLine();
+        }
+    }
+
+    // ======================== MODAL POPUPS ========================
+    function showTutorialModal() {
+        const modal = document.createElement('div');
+        modal.className = 'modal-overlay';
+        modal.innerHTML = `
+            <div class="modal-card">
+                <h3>HOW TO PLAY</h3>
+                <p>Welcome to Wordscapes Nature! Here's how to play:</p>
+                <ul class="instruction-list">
+                    <li>Drag your finger across letters on the wheel to form words</li>
+                    <li>Release to submit your word</li>
+                    <li>A glowing line shows your connection path</li>
+                    <li>Correct words appear on the board and earn you points + gems</li>
+                    <li>Use SHUFFLE to rearrange letters when stuck</li>
+                    <li>Use HINT to reveal a helpful letter</li>
+                    <li>Complete all 6 words to advance to the next level</li>
+                </ul>
+                <p>Each word length gives different points. Longer words = more rewards!</p>
+                <button id="closeTutorialBtn">START PLAYING</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        document.getElementById('closeTutorialBtn').onclick = () => {
+            modal.remove();
+            if (pendingGameStart) {
+                pendingGameStart = false;
+                renderGameUI();
+            }
+        };
+    }
+    
+    function showWelcomeBackModal(username) {
+        const modal = document.createElement('div');
+        modal.className = 'modal-overlay';
+        modal.innerHTML = `
+            <div class="modal-card">
+                <h3>WELCOME BACK</h3>
+                <div class="welcome-name">${username}</div>
+                <p>Great to see you again! Your progress has been restored.</p>
+                <p>You are on <strong>Level ${game.levelIdx + 1}</strong> with <strong>${game.score}</strong> points and <strong>${playerGems}</strong> gems.</p>
+                <p><strong>Found words:</strong> ${game.foundWords.size} / 6</p>
+                <button id="continueBtn">CONTINUE GAME</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        document.getElementById('continueBtn').onclick = () => {
+            modal.remove();
+            renderGameUI();
+        };
+    }
+
+    // Password visibility toggle (delegated)
+    document.body.addEventListener('click', (e) => {
+        if (e.target && e.target.classList && e.target.classList.contains('eye-btn')) {
+            const targetId = e.target.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                e.target.innerText = 'Hide';
+            } else {
+                input.type = 'password';
+                e.target.innerText = 'Show';
+            }
+        }
+    });
+
+    // ======================== LOGIN UI ========================
+    function renderLogin() {
+        const container = document.getElementById('appContainer');
+        container.innerHTML = `
+            <div class="game-inner">
+                <div class="login-panel">
+                    <div class="login-header">
+                        <div class="logo-title">WORDSCAPES</div>
+                        <div class="logo-sub">FIND 6 WORDS PER LEVEL</div>
+                        <div class="login-meta">Challenge your brain in a calm nature escape.</div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="loginUsername" class="premium-input" placeholder="Username" autocomplete="username">
+                    </div>
+                    <div class="input-group password-wrap">
+                        <input type="password" id="loginPassword" class="premium-input" placeholder="Password" autocomplete="current-password">
+                        <button type="button" class="eye-btn" data-target="loginPassword" aria-label="Show password">Show</button>
+                    </div>
+                    <div class="forgot-link" id="forgotPasswordBtn">Forgot Password?</div>
+                    <div class="button-row">
+                        <button id="loginBtn" class="login-btn">LOG IN</button>
+                        <button type="button" class="secondary-btn" id="guestBtn">PLAY AS GUEST</button>
+                    </div>
+                    <div id="loginError" class="error-msg"></div>
+                    <div class="register-link" id="showRegisterBtn">CREATE NEW ACCOUNT</div>
+                </div>
+            </div>
+        `;
+        const loginBtn = document.getElementById('loginBtn');
+        loginBtn.dataset.originalText = 'LOG IN';
+        document.getElementById('loginBtn').addEventListener('click', handleLogin);
+        document.getElementById('guestBtn').addEventListener('click', () => { sound.playButtonClickSound(); startAsGuest(); });
+        document.getElementById('showRegisterBtn').addEventListener('click', () => { sound.playButtonClickSound(); showRegister(); });
+        document.getElementById('forgotPasswordBtn').addEventListener('click', () => { sound.playButtonClickSound(); showToast('Forgot password flow is not available in this demo.'); });
+    }
+
+    function showRegister() {
+        const container = document.getElementById('appContainer');
+        container.innerHTML = `
+            <div class="game-inner">
+                <div class="login-panel">
+                    <div class="login-header">
+                        <div class="logo-title">CREATE ACCOUNT</div>
+                        <div class="logo-sub">Start your word journey</div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="regUsername" class="premium-input" placeholder="Username" autocomplete="username">
+                    </div>
+                    <div class="input-group password-wrap">
+                        <input type="password" id="regPassword" class="premium-input" placeholder="Password (min 4 chars)" autocomplete="new-password">
+                        <button type="button" class="eye-btn" data-target="regPassword" aria-label="Show password">Show</button>
+                    </div>
+                    <div class="button-row">
+                        <button id="registerBtn" class="login-btn">REGISTER</button>
+                        <button type="button" class="secondary-btn" id="backToLoginBtn">BACK TO LOGIN</button>
+                    </div>
+                    <div id="regError" class="error-msg"></div>
+                </div>
+            </div>
+        `;
+        const registerBtn = document.getElementById('registerBtn');
+        registerBtn.dataset.originalText = 'REGISTER';
+        document.getElementById('registerBtn').addEventListener('click', handleRegister);
+        document.getElementById('backToLoginBtn').addEventListener('click', () => { sound.playButtonClickSound(); renderLogin(); });
+    }
+
+    function setButtonLoading(button, isLoading, text) {
+        if (!button) return;
+        if (isLoading) {
+            button.disabled = true;
+            button.style.opacity = '0.92';
+            button.innerHTML = `<span class="loading-spinner"></span>${text}`;
+        } else {
+            button.disabled = false;
+            button.style.opacity = '';
+            button.innerHTML = button.dataset.originalText || button.innerText;
+        }
+    }
+
+    function handleLogin() {
+        const loginBtn = document.getElementById('loginBtn');
+        setButtonLoading(loginBtn, true, 'LOGGING IN...');
+        setTimeout(() => {
+            const username = document.getElementById('loginUsername').value.trim();
+            const pwd = document.getElementById('loginPassword').value.trim();
+            const errorEl = document.getElementById('loginError');
+            errorEl.innerText = '';
+            if(!username || !pwd) { errorEl.innerText = 'Please fill both fields'; setButtonLoading(loginBtn, false); return; }
+            if(usersDB[username] && usersDB[username].password === pwd) {
+                currentUser = username;
+                loadUserProgress();
+                const hasPlayedBefore = usersDB[username].hasPlayed || game.score > 0 || game.levelIdx > 0;
+                if (hasPlayedBefore) {
+                    showWelcomeBackModal(username);
+                } else {
+                    pendingGameStart = true;
+                    showTutorialModal();
+                }
+                sound.playButtonClickSound();
+            } else {
+                errorEl.innerText = 'Invalid username or password';
+                sound.playWrongSound();
+            }
+            setButtonLoading(loginBtn, false);
+        }, 260);
+    }
+
+    function handleRegister() {
+        const registerBtn = document.getElementById('registerBtn');
+        setButtonLoading(registerBtn, true, 'CREATING ACCOUNT...');
+        setTimeout(() => {
+            const username = document.getElementById('regUsername').value.trim();
+            const pwd = document.getElementById('regPassword').value.trim();
+            const errorEl = document.getElementById('regError');
+            errorEl.innerText = '';
+            if(!username || !pwd) { errorEl.innerText = 'Both fields required'; setButtonLoading(registerBtn, false); return; }
+            if(pwd.length < 4) { errorEl.innerText = 'Password must be at least 4 characters'; setButtonLoading(registerBtn, false); return; }
+            if(usersDB[username]) { errorEl.innerText = 'Username already exists'; setButtonLoading(registerBtn, false); return; }
+            
+            usersDB[username] = { 
+                username, 
+                password: pwd, 
+                gems: 200, 
+                score: 0, 
+                level: 0,
+                foundWords: [],
+                hintsLeft: 3,
+                shufflesLeft: 3,
+                hasPlayed: false
+            };
+            localStorage.setItem('wordscapes_users', JSON.stringify(usersDB));
+            currentUser = username;
+            playerGems = 200;
+            game.score = 0;
+            game.levelIdx = 0;
+            game.foundWords.clear();
+            game.hintsLeft = 3;
+            game.shufflesLeft = 3;
+            
+            pendingGameStart = true;
+            showTutorialModal();
+            sound.playPurchaseSound();
+            setButtonLoading(registerBtn, false);
+        }, 260);
+    }
+
+    function startAsGuest() {
+        currentUser = "Guest";
+        playerGems = 150;
+        game.score = 0;
+        game.levelIdx = 0;
+        game.foundWords.clear();
+        game.hintsLeft = 3;
+        game.shufflesLeft = 3;
+        pendingGameStart = true;
+        showTutorialModal();
+    }
+
+    function directExitToLogin() {
+        sound.playButtonClickSound();
+        showToast("Exiting to login screen...");
+        setTimeout(() => { 
+            if (currentUser && currentUser !== 'Guest') saveUserData();
+            currentUser = null; 
+            renderLogin(); 
+        }, 200);
+    }
+
+    // ======================== GAME RENDERING ========================
+    function renderGameUI() {
+        const container = document.getElementById('appContainer');
+        game.currentLevel = LEVELS[game.levelIdx];
+        const level = game.currentLevel;
+        container.innerHTML = `
+            <div class="game-inner">
+                <div class="top-bar">
+                    <div class="glass-pill exit-btn-direct" id="exitBtn">EXIT</div>
+                    <div class="stats-group">
+                        <div class="stat">SCORE <span class="value" id="scoreValue">${game.score}</span></div>
+                        <div class="stat">GEMS <span class="value" id="gemsValue">${playerGems}</span></div>
+                    </div>
+                    <div class="glass-pill" id="settingsBtn">SETTINGS</div>
+                </div>
+                <div class="level-section">
+                    <div class="level-ring" id="levelBadge"><div class="level-number">${game.levelIdx+1}</div></div>
+                    <div class="theme-badge">${level.theme}</div>
+                </div>
+                
+                <div class="word-prompt" id="wordPrompt">
+                    <div class="prompt-text" id="promptText">DRAG LETTERS</div>
+                </div>
+                
+                <div class="progress-chip" id="progressText">FOUND: ${game.foundWords.size} / ${level.words.length}</div>
+                <div class="wheel-wrapper"><div class="word-wheel" id="letterWheel"></div></div>
+                <div class="words-panel"><div class="word-grid" id="wordGrid"></div></div>
+                
+                <div class="actions-row">
+                    <button class="action-btn shuffle-btn" id="shuffleBtn">SHUFFLE</button>
+                    <button class="action-btn clear-btn" id="clearBtn">CLEAR</button>
+                    <button class="action-btn hint-btn" id="hintBtn">HINT</button>
+                    <button class="action-btn shop-btn" id="shopBtn">SHOP</button>
+                    <button class="action-btn help-btn" id="helpBtn">HELP</button>
+                </div>
+            </div>
+        `;
+        renderWordGrid(level.words);
+        renderLetterWheel(level.letters);
+        attachGameEvents();
+    }
+
+    function updatePromptText(word) {
+        const promptSpan = document.getElementById('promptText');
+        if (promptSpan) promptSpan.innerText = word || 'DRAG LETTERS';
+    }
+
+    function renderWordGrid(words) {
+        const grid = document.getElementById('wordGrid');
+        if(!grid) return;
+        grid.innerHTML = '';
+        wordTileMap.clear();
+        words.forEach(word => {
+            const revealed = game.foundWords.has(word);
+            const tile = document.createElement('div');
+            tile.className = `word-tile ${revealed ? 'revealed' : ''}`;
+            tile.innerText = revealed ? word : '______'.slice(0, word.length);
+            wordTileMap.set(word, tile);
+            grid.appendChild(tile);
+        });
+    }
+
+    function renderLetterWheel(letters) {
+        wheelDom = document.getElementById('letterWheel');
+        if(!wheelDom) return;
+        wheelDom.innerHTML = '';
+        currentLetterButtons = [];
+        
+        pathCanvas = document.createElement('canvas');
+        pathCanvas.className = 'path-canvas';
+        wheelDom.appendChild(pathCanvas);
+        ctx = pathCanvas.getContext('2d');
+        
+        const wheelWidth = wheelDom.offsetWidth;
+        const center = wheelWidth / 2;
+        const radius = wheelWidth * 0.36;
+        const btnSize = Math.min(60, wheelWidth * 0.22);
+        const angleStep = (2 * Math.PI) / letters.length;
+        
+        letters.forEach((letter, idx) => {
+            const angle = angleStep * idx - Math.PI/2;
+            const x = center + radius * Math.cos(angle) - (btnSize/2);
+            const y = center + radius * Math.sin(angle) - (btnSize/2);
+            const btn = document.createElement('div');
+            btn.className = 'letter-btn';
+            if(game.selectedIndices.includes(idx)) btn.classList.add('selected');
+            btn.innerText = letter;
+            btn.style.width = `${btnSize}px`;
+            btn.style.height = `${btnSize}px`;
+            btn.style.fontSize = `${btnSize * 0.45}px`;
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+            btn.setAttribute('data-idx', idx);
+            wheelDom.appendChild(btn);
+            currentLetterButtons.push(btn);
+        });
+        
+        updateCanvasSize();
+        window.addEventListener('resize', () => updateCanvasSize());
+        attachDragEvents();
+    }
+
+    function attachDragEvents() {
+        if(!wheelDom) return;
+        const getIdx = (el) => el?.getAttribute('data-idx') !== null ? parseInt(el.getAttribute('data-idx')) : -1;
+        let dragIndices = [];
+        let dragActive = false;
+        
+        const finishDrag = () => {
+            if(dragActive && dragIndices.length) {
+                const word = dragIndices.map(i => game.currentLevel.letters[i]).join('');
+                if(word.length >= 3) submitWord(word);
+                else clearSelection();
+            }
+            dragActive = false;
+            game.isDragging = false;
+            dragIndices = [];
+            game.selectedIndices = [];
+            updatePromptText('');
+            drawConnectionLine();
+        };
+        
+        const onStart = (x, y) => {
+            let el = document.elementsFromPoint(x, y).find(e => e.classList?.contains('letter-btn'));
+            if(el) {
+                let idx = getIdx(el);
+                if(idx !== -1) {
+                    dragActive = true;
+                    game.isDragging = true;
+                    dragIndices = [idx];
+                    game.selectedIndices = [idx];
+                    el.classList.add('selected');
+                    updatePromptText(game.currentLevel.letters[idx]);
+                    drawConnectionLine();
+                }
+            }
+        };
+        
+        const onMove = (x, y) => {
+            if(!dragActive) return;
+            lastTouchPoint = { clientX: x, clientY: y };
+            let el = document.elementsFromPoint(x, y).find(e => e.classList?.contains('letter-btn'));
+            if(el) {
+                let idx = getIdx(el);
+                if(idx !== -1 && !dragIndices.includes(idx)) {
+                    dragIndices.push(idx);
+                    game.selectedIndices = [...dragIndices];
+                    el.classList.add('selected');
+                    updatePromptText(dragIndices.map(i => game.currentLevel.letters[i]).join(''));
+                    drawConnectionLine();
+                }
+            }
+            drawConnectionLine();
+        };
+        
+        wheelDom.addEventListener('touchstart', (e) => { e.preventDefault(); const t = e.touches[0]; onStart(t.clientX, t.clientY); });
+        wheelDom.addEventListener('touchmove', (e) => { if(dragActive) e.preventDefault(); const t = e.touches[0]; onMove(t.clientX, t.clientY); });
+        wheelDom.addEventListener('touchend', (e) => { e.preventDefault(); finishDrag(); });
+        wheelDom.addEventListener('mousedown', (e) => { onStart(e.clientX, e.clientY); });
+        window.addEventListener('mousemove', (e) => { if(dragActive) onMove(e.clientX, e.clientY); });
+        window.addEventListener('mouseup', () => { if(dragActive) finishDrag(); });
+    }
+
+    function clearSelection() { 
+        game.selectedIndices = []; 
+        currentLetterButtons.forEach(btn => btn.classList.remove('selected'));
+        game.isDragging = false;
+        lastTouchPoint = null;
+        updatePromptText('');
+        drawConnectionLine();
+        sound.playClearSound();
+        showToast("Selection cleared", false, 800);
+    }
+    
+    function submitWord(word) {
+        if(word.length < 3) { showToast("Too short", true); sound.playWrongSound(); clearSelection(); return false; }
+        if(game.foundWords.has(word)) { showToast(`"${word}" already found`, true); sound.playWrongSound(); clearSelection(); return false; }
+        if(game.currentLevel.words.includes(word)) {
+            const points = word.length * 10; 
+            game.score += points; 
+            playerGems += 3; 
+            game.foundWords.add(word);
+            
+            document.getElementById('scoreValue').innerText = game.score;
+            document.getElementById('gemsValue').innerText = playerGems;
+            document.getElementById('progressText').innerText = `FOUND: ${game.foundWords.size} / ${game.currentLevel.words.length}`;
+            
+            const tile = wordTileMap.get(word); 
+            if(tile) { tile.classList.add('revealed'); tile.innerText = word; }
+            
+            showToast(`+${points} | ${word}`, false);
+            sound.playCorrectSound();
+            
+            if(game.foundWords.size === game.currentLevel.words.length) {
+                showToast(`LEVEL COMPLETE! +50 GEMS`, false);
+                playerGems += 50; 
+                document.getElementById('gemsValue').innerText = playerGems;
+                sound.playButtonClickSound();
+                setTimeout(() => { 
+                    if(game.levelIdx+1 < LEVELS.length) { 
+                        game.levelIdx++; 
+                        game.foundWords.clear(); 
+                        renderGameUI(); 
+                    } else { 
+                        showToast("YOU BEAT THE GAME!", false); 
+                        setTimeout(()=>resetGame(),1500); 
+                    } 
+                }, 1300);
+            }
+            if(currentUser && currentUser !== 'Guest') saveUserData();
+            clearSelection();
+            return true;
+        } else { 
+            showToast(`"${word}" not valid`, true); 
+            sound.playWrongSound();
+            clearSelection();
+            return false; 
+        }
+    }
+    
+    function shuffleLetters() { 
+        if(game.shufflesLeft<=0){ showToast("No shuffles left", true); sound.playWrongSound(); return; } 
+        game.shufflesLeft--; 
+        let l=[...game.currentLevel.letters]; 
+        for(let i=l.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]; } 
+        game.currentLevel.letters=l; 
+        game.selectedIndices=[]; 
+        renderLetterWheel(l); 
+        showToast("Letters shuffled!", false); 
+        sound.playShuffleSound();
+        if(currentUser && currentUser !== 'Guest') saveUserData();
+    }
+    
+    function showHint() { 
+        if(game.hintsLeft<=0){ showToast("No hints left", true); sound.playWrongSound(); return; } 
+        game.hintsLeft--; 
+        let unfound=game.currentLevel.words.filter(w=>!game.foundWords.has(w)); 
+        if(!unfound.length){ showToast("All words found!", false); return; } 
+        let target=unfound[Math.floor(Math.random()*unfound.length)]; 
+        let letterHint=target[Math.floor(Math.random()*target.length)]; 
+        showToast(`Hint: "${letterHint}" in "${target}"`, false); 
+        sound.playHintSound();
+        currentLetterButtons.forEach(btn=>{ if(btn.innerText===letterHint){ btn.style.transform='scale(1.1)'; setTimeout(()=>btn.style.transform='',400); } }); 
+        if(currentUser && currentUser !== 'Guest') saveUserData();
+    }
+    
+    function openShop() { 
+        sound.playButtonClickSound();
+        let ov=document.createElement('div'); ov.className='popup-overlay'; 
+        ov.innerHTML=`<div class="popup-card"><h3>SHOP</h3><p>Gems: ${playerGems}</p><button id="buyHint">Hint Pack (3) - 50 Gems</button><button id="buyShuffle">Shuffle Pack (3) - 30 Gems</button><button id="closeShop">Close</button></div>`; 
+        document.body.appendChild(ov); 
+        ov.querySelector('#buyHint').onclick=()=>{ if(playerGems>=50){ playerGems-=50; game.hintsLeft+=3; showToast("+3 hints!"); sound.playPurchaseSound(); document.getElementById('gemsValue').innerText = playerGems; if(currentUser && currentUser !== 'Guest') saveUserData(); ov.remove(); } else showToast("Not enough gems", true); }; 
+        ov.querySelector('#buyShuffle').onclick=()=>{ if(playerGems>=30){ playerGems-=30; game.shufflesLeft+=3; showToast("+3 shuffles!"); sound.playPurchaseSound(); document.getElementById('gemsValue').innerText = playerGems; if(currentUser && currentUser !== 'Guest') saveUserData(); ov.remove(); } else showToast("Not enough gems", true); }; 
+        ov.querySelector('#closeShop').onclick=()=>ov.remove(); 
+    }
+    
+    function showLeaderboard() { 
+        sound.playButtonClickSound();
+        let leaderboardData = "";
+        const sortedUsers = Object.entries(usersDB).sort((a,b) => (b[1].score || 0) - (a[1].score || 0)).slice(0, 8);
+        if (sortedUsers.length === 0) leaderboardData = "No players yet. Play and top the charts!";
+        else leaderboardData = sortedUsers.map(([name, data], idx) => `${idx+1}. ${name} — ${data.score || 0} pts`).join("\n");
+        alert(`LEADERBOARD\n\n${leaderboardData}\n\n${currentUser && currentUser !== 'Guest' ? `\nYour score: ${game.score}` : "Login to save your score!"}`);
+    }
+    
+    function showHelp() { 
+        sound.playButtonClickSound();
+        let ov=document.createElement('div'); ov.className='popup-overlay'; 
+        ov.innerHTML=`<div class="popup-card"><h3>HOW TO PLAY</h3><p>Drag across letters to form words<br>A glowing line shows your connection path<br>Each word gives points + gems<br>Find all 6 words to complete the level!<br>Use SHUFFLE & HINT when stuck</p><button id="closeHelp">GOT IT</button></div>`; 
+        document.body.appendChild(ov); 
+        ov.querySelector('#closeHelp').onclick=()=>ov.remove(); 
+    }
+    
+    function showSettings() { 
+        sound.playButtonClickSound();
+        let ov=document.createElement('div'); ov.className='popup-overlay'; 
+        ov.innerHTML=`
+            <div class="popup-card">
+                <h3>SETTINGS</h3>
+                <button id="leaderboardInSettingsBtn">LEADERBOARD</button>
+                <button id="resetGameBtn">RESET PROGRESS</button>
+                <button id="musicToggleBtn">MUSIC: OFF</button>
+                <button id="closeSettings">CLOSE</button>
+            </div>
+        `; 
+        document.body.appendChild(ov); 
+        ov.querySelector('#leaderboardInSettingsBtn').onclick=()=>{ showLeaderboard(); ov.remove(); };
+        ov.querySelector('#resetGameBtn').onclick=()=>{ if(confirm("Reset your game progress?")) resetGame(); ov.remove(); }; 
+        const musicBtn = ov.querySelector('#musicToggleBtn');
+        // reflect current state
+        if (sound.bgPlaying) musicBtn.innerText = 'MUSIC: ON';
+        musicBtn.onclick = () => {
+            sound.toggleBackgroundMusic();
+            musicBtn.innerText = sound.bgPlaying ? 'MUSIC: ON' : 'MUSIC: OFF';
+        };
+        ov.querySelector('#closeSettings').onclick=()=>ov.remove(); 
+    }
+    
+    function resetGame() { 
+        game.levelIdx=0; 
+        game.foundWords.clear(); 
+        game.score=0; 
+        game.hintsLeft=3; 
+        game.shufflesLeft=3; 
+        playerGems=180; 
+        if(currentUser && currentUser !== 'Guest') saveUserData();
+        renderGameUI(); 
+        showToast("Game Reset!"); 
+    }
+
+    function attachGameEvents() {
+        document.getElementById('exitBtn')?.addEventListener('click', directExitToLogin);
+        document.getElementById('settingsBtn')?.addEventListener('click', showSettings);
+        document.getElementById('shuffleBtn')?.addEventListener('click', () => { sound.playButtonClickSound(); shuffleLetters(); });
+        document.getElementById('clearBtn')?.addEventListener('click', () => { sound.playButtonClickSound(); clearSelection(); });
+        document.getElementById('hintBtn')?.addEventListener('click', () => { sound.playButtonClickSound(); showHint(); });
+        document.getElementById('shopBtn')?.addEventListener('click', () => openShop());
+        document.getElementById('helpBtn')?.addEventListener('click', () => showHelp());
+        document.getElementById('levelBadge')?.addEventListener('click', () => showToast(`${game.currentLevel.theme} · Find all 6 words`, false));
+    }
+
+    renderLogin();
+</script>
+</body>
+</html>
